@@ -23,6 +23,7 @@ export interface LocalNoteShareSettings {
   port: number;
   autoStart: boolean;
   autoStopMinutes: number;
+  preserveLineBreaks: boolean;
   requireToken: boolean;
   token: string;
   sharedNotes: string[];
@@ -45,6 +46,7 @@ export const DEFAULT_SETTINGS: LocalNoteShareSettings = {
   port: 8099,
   autoStart: false,
   autoStopMinutes: 0,
+  preserveLineBreaks: false,
   requireToken: true,
   token: "",
   sharedNotes: [],
@@ -72,6 +74,7 @@ export function normalizeSettings(value: unknown): LocalNoteShareSettings {
     autoStopMinutes: [0, 60, 120, 240, 480].includes(autoStopMinutes)
       ? autoStopMinutes
       : DEFAULT_SETTINGS.autoStopMinutes,
+    preserveLineBreaks: input.preserveLineBreaks === true,
     requireToken: input.requireToken !== false,
     token: typeof input.token === "string" ? input.token : "",
     sharedNotes: uniqueStrings(input.sharedNotes),

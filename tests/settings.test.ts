@@ -12,6 +12,7 @@ test("migrates legacy settings without losing the existing security choice", () 
   assert.equal(settings.port, 8123);
   assert.equal(settings.requireToken, false);
   assert.equal(settings.autoStopMinutes, 0);
+  assert.equal(settings.preserveLineBreaks, false);
   assert.equal(settings.analytics.enabled, true);
   assert.equal(settings.analytics.retentionDays, 30);
   assert.equal(settings.analytics.excludeLocalhost, true);
@@ -24,6 +25,12 @@ test("uses secure defaults for a new installation", () => {
   assert.equal(settings.requireToken, true);
   assert.equal(settings.port, 8099);
   assert.equal(settings.autoStopMinutes, 0);
+  assert.equal(settings.preserveLineBreaks, false);
+});
+
+test("enables line breaks only with an explicit boolean setting", () => {
+  assert.equal(normalizeSettings({ preserveLineBreaks: true }).preserveLineBreaks, true);
+  assert.equal(normalizeSettings({ preserveLineBreaks: "true" }).preserveLineBreaks, false);
 });
 
 test("accepts only supported automatic-stop durations", () => {
