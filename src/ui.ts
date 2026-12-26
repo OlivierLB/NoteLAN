@@ -321,6 +321,16 @@ export class LocalNoteShareSettingTab extends PluginSettingTab {
     new Setting(containerEl).setName(this.plugin.t("sharedAppearance")).setHeading();
 
     new Setting(containerEl)
+      .setName(this.plugin.t("preserveLineBreaks"))
+      .setDesc(this.plugin.t("preserveLineBreaksDesc"))
+      .addToggle((toggle) => {
+        toggle.setValue(this.plugin.config.preserveLineBreaks).onChange(async (value) => {
+          this.plugin.config.preserveLineBreaks = value;
+          await this.plugin.saveSettings();
+        });
+      });
+
+    new Setting(containerEl)
       .setName(this.plugin.t("theme"))
       .setDesc(this.plugin.t("themeDesc"))
       .addDropdown((dropdown) => {

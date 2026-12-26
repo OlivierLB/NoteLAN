@@ -2,6 +2,12 @@
 
 All notable changes to NoteLAN are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Added an optional **Preserve line breaks** setting under **Shared page appearance**. When enabled, single line breaks inside a paragraph are kept in shared pages; blank lines still separate paragraphs. The option is off by default, so existing pages render unchanged.
+
 ## [0.4.1] - 2026-11-02
 
 ### Added

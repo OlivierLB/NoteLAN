@@ -27,6 +27,7 @@ Nothing is uploaded to an external service.
 - Protect shared URLs with an optional secret token, enabled by default for new installations.
 - Track local anonymous views and approximate unique visitors per page without storing IP addresses.
 - Choose a theme, accent color, content width, font, path visibility, and custom CSS.
+- Optionally preserve single line breaks in shared notes under **Shared page appearance**. Blank lines still separate paragraphs; the option is off by default.
 - Use English by default or French automatically when Obsidian uses a French locale.
 - Optionally start with Obsidian or stop the server after a configured duration.
 - Keep all settings and statistics inside the local plugin data file.

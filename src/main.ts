@@ -21,6 +21,7 @@ import {
   type TranslationValues,
 } from "./i18n";
 import { pageStyles } from "./page-styles";
+import { renderParagraph } from "./paragraph";
 import { escapeHtml, normalizeVaultPath, parentFolderPath, parseLinkTarget, slugifyHeading } from "./paths";
 import { ShareIndex } from "./share-index";
 import { createSecureToken, normalizeSettings, type LocalNoteShareSettings } from "./settings";
@@ -898,7 +899,11 @@ export default class LocalNoteSharePlugin extends Plugin {
 
     const flushParagraph = () => {
       if (!paragraph.length) return;
-      blocks.push(`<p>${this.renderInline(paragraph.join(" "), sourcePath)}</p>`);
+      blocks.push(renderParagraph(
+        paragraph,
+        this.config.preserveLineBreaks,
+        (text) => this.renderInline(text, sourcePath),
+      ));
       paragraph = [];
     };
 

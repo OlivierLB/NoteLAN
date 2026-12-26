@@ -18,6 +18,7 @@ NoteLAN transforme les notes et dossiers sélectionnés en pages web accessibles
 - Protection optionnelle par token secret, activée par défaut pour une nouvelle installation.
 - Statistiques anonymes locales, globales et par page, sans stockage des adresses IP.
 - Thèmes, couleur principale, largeur, police, chemins et CSS personnalisé.
+- Conservation facultative des retours à la ligne simples dans les notes partagées, dans **Apparence des pages partagées**. Les lignes vides séparent toujours les paragraphes ; l’option est désactivée par défaut.
 - Interface française automatique lorsque la langue d’Obsidian commence par `fr` ; anglais sinon.
 - Démarrage automatique et arrêt programmé optionnels.
 
