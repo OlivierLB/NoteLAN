@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - "*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Exact manifest version to publish from main"
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -13,7 +19,7 @@ permissions:
 jobs:
   release:
     name: Build release
-    if: github.actor == 'OlivierLB'
+    if: github.actor == 'OlivierLB' && (github.event_name == 'push' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -31,12 +37,24 @@ jobs:
       - name: Validate and build plugin
         run: npm run validate
 
-      - name: Verify tag matches manifest version
+      - name: Verify requested version
         shell: bash
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
         run: |
-          tag="${GITHUB_REF#refs/tags/}"
           version="$(node -p "require('./manifest.json').version")"
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            tag="$REQUESTED_VERSION"
+            [[ "$tag" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid release version"; exit 1; }
+            test "$GITHUB_REF" = refs/heads/main || exit 1
+            status=0
+            git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null || status=$?
+            test "$status" = 2 || { echo "Tag already exists or could not be checked"; exit 1; }
+          else
+            tag="${GITHUB_REF#refs/tags/}"
+          fi
           test "$tag" = "$version" || { echo "Tag $tag does not match manifest version $version"; exit 1; }
+          echo "RELEASE_TAG=$tag" >> "$GITHUB_ENV"
 
       - name: Attest build provenance
         uses: actions/attest@v4
@@ -51,8 +69,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
-          tag="${GITHUB_REF#refs/tags/}"
-          gh release create "$tag" \
-            --title="NoteLAN $tag" \
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            tag_options=(--target "$GITHUB_SHA")
+          else
+            tag_options=(--verify-tag)
+          fi
+          gh release create "$RELEASE_TAG" "${tag_options[@]}" \
+            --title="NoteLAN $RELEASE_TAG" \
             --generate-notes \
             main.js manifest.json styles.css

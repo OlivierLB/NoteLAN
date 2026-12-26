@@ -2,11 +2,19 @@
 
 All notable changes to NoteLAN are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.4.2] - 2026-12-26
 
 ### Added
 
-- Added an optional **Preserve line breaks** setting under **Shared page appearance**. When enabled, single line breaks inside a paragraph are kept in shared pages; blank lines still separate paragraphs. The option is off by default, so existing pages render unchanged.
+- Added an optional **Preserve line breaks** setting under **Shared page appearance**. When enabled, single line breaks inside a paragraph are kept in shared pages; blank lines still separate paragraphs. The option is off by default, so existing pages render unchanged. Thanks to @Js2Hou for the contribution (#10).
+
+### Fixed
+
+- Preserve inline Markdown formatting across soft line breaks when the option is enabled.
+
+### Changed
+
+- Updated build and lint tooling, and GitHub Actions checkout/setup-node, without changing the supported Obsidian versions.
 
 ## [0.4.1] - 2026-11-02
 
