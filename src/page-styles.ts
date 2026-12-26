@@ -39,6 +39,7 @@ export function pageStyles(settings: ThemeSettings): string {
     a.external-link:hover { color: hsl(115 100% 90%); }
     .back { display: inline-block; font-size: 0.9rem; margin-bottom: 24px; text-decoration: none; }
     p { margin: 0.8em 0; }
+    p.preserve-line-breaks { white-space: pre-line; }
     strong { color: hsl(60 30% 100%); }
     em { color: var(--heading-purple); }
     hr { border: 0; border-top: 1px solid var(--page-border); margin: 2em 0; }

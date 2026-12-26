@@ -10,10 +10,19 @@ test("joins soft line breaks as before when disabled", () => {
 test("renders single line breaks within a paragraph without exposing raw HTML", () => {
   assert.equal(
     renderParagraph(["first <line>", "second & line"], true, escapeHtml),
-    "<p>first &lt;line&gt;<br>second &amp; line</p>",
+    '<p class="preserve-line-breaks">first &lt;line&gt;\nsecond &amp; line</p>',
   );
 });
 
 test("does not add a break for a single-line paragraph", () => {
-  assert.equal(renderParagraph(["one paragraph"], true, escapeHtml), "<p>one paragraph</p>");
+  assert.equal(renderParagraph(["one paragraph"], true, escapeHtml), '<p class="preserve-line-breaks">one paragraph</p>');
+});
+
+
+test("keeps multi-line inline formatting in a single render call", () => {
+  const render = (text: string) => escapeHtml(text).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  assert.equal(
+    renderParagraph(["**first", "second**"], true, render),
+    '<p class="preserve-line-breaks"><strong>first\nsecond</strong></p>',
+  );
 });
