@@ -33,7 +33,7 @@
     "validate": "npm run check && npm run lint && npm test && npm run build && npm run smoke"
   },
   "devDependencies": {
-    "@types/node": "^22.10.0",
+    "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
     "eslint": "^10.9.1",
     "eslint-plugin-obsidianmd": "^0.4.2",
