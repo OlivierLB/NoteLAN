@@ -5,12 +5,15 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
-    labels:
-      - dependencies
+    ignore:
+      # Keep development types aligned with the supported Node.js 22 runtime.
+      - dependency-name: "@types/node"
+        versions: [">=23"]
+      # typescript-eslint 8.79 requires TypeScript <6.1. Revisit when supported.
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
-    labels:
-      - dependencies
